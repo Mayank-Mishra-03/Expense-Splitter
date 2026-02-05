@@ -8,7 +8,7 @@ class ExpenseItem extends StatelessWidget {
   final String subtitle;
   final String amount;
   final bool isPositive;
-  final String? debtStatus; // e.g., "You owe $14.16"
+  final String? debtStatus;
 
   const ExpenseItem({
     super.key,

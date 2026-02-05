@@ -38,7 +38,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Expanded(
                     child: _buildSummaryCard(
                       "You are owed",
-                      "\$600.00",
+                      "₹600.00",
                       "+5.2%",
                       true,
                     ),
@@ -47,7 +47,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Expanded(
                     child: _buildSummaryCard(
                       "You owe",
-                      "\$150.00",
+                      "₹150.00",
                       "-2.1%",
                       false,
                     ),
@@ -120,7 +120,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Good morning,",
+                  "Hello,",
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: Colors.white70),
@@ -179,7 +179,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             children: [
               Text(
-                "+\$450.00",
+                "+₹450.00",
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
                   color: AppTheme.primary,
                   fontWeight: FontWeight.bold,
@@ -246,8 +246,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             Expanded(
               child: _buildGroupCard(
                 "Trip to Goa",
-                "You are owed \$200",
-                // https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=500
+                "You are owed ₹200",
                 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=500',
                 true,
               ),
@@ -270,7 +269,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             Expanded(
               child: _buildGroupCard(
                 "Friday Dinner",
-                "You owe \$50",
+                "You owe ₹50",
                 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500',
                 false,
                 isOwe: true,
@@ -294,7 +293,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }) {
     return GestureDetector(
       onTap: () {
-        // Simple navigation to Group Details
         Navigator.pushNamed(context, '/group_details');
       },
       child: Container(
@@ -361,24 +359,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: Colors.white24,
-          style: BorderStyle.none,
-        ), // Custom dashed border needs paint, using dotted helper or just simple border for now
+        border: Border.all(color: Colors.white24, style: BorderStyle.none),
       ),
-      child: CustomPaint(
-        painter: DashedBorderPainter(),
-        child: const Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                backgroundColor: Colors.white10,
-                child: Icon(Icons.add, color: Colors.white),
-              ),
-              SizedBox(height: 8),
-              Text("New Group", style: TextStyle(color: Colors.white70)),
-            ],
+      child: GestureDetector(
+        onTap: _showAddGroupDialog,
+        child: CustomPaint(
+          painter: DashedBorderPainter(),
+          child: const Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircleAvatar(
+                  backgroundColor: Colors.white10,
+                  child: Icon(Icons.add, color: Colors.white),
+                ),
+                SizedBox(height: 8),
+                Text("New Group", style: TextStyle(color: Colors.white70)),
+              ],
+            ),
           ),
         ),
       ),
@@ -396,8 +394,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             iconBgColor: const Color(0xFF00E055).withValues(alpha: 0.1),
             title: 'Mark added "Groceries"',
             subtitle: 'Roommates • 2h ago',
-            amount: '\$42.50',
-            debtStatus: 'You owe \$14.16',
+            amount: '₹42.50',
+            debtStatus: 'You owe ₹14.16',
             isPositive: false,
           ),
         ),
@@ -410,8 +408,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             iconBgColor: const Color(0xFF4DA6FF).withValues(alpha: 0.1),
             title: 'You added "Sushi Night"',
             subtitle: 'Friday Dinner • Yesterday',
-            amount: '\$120.00',
-            debtStatus: 'You are owed \$80',
+            amount: '₹120.00',
+            debtStatus: 'You are owed ₹80',
             isPositive: true,
           ),
         ),
@@ -424,11 +422,41 @@ class _DashboardScreenState extends State<DashboardScreen> {
             iconBgColor: const Color(0xFFFFA500).withValues(alpha: 0.1),
             title: 'Sarah paid you',
             subtitle: 'Trip to Goa • 2 days ago',
-            amount: '+\$50.00',
-            isPositive: true, // It's green in the design
+            amount: '+₹50.00',
+            isPositive: true,
           ),
         ),
       ],
+    );
+  }
+
+  void _showAddGroupDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Create New Group"),
+          content: TextField(
+            autofocus: true,
+            decoration: const InputDecoration(
+              hintText: "Enter group name",
+              border: OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Cancel"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text("Create"),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -449,7 +477,6 @@ class DashedBorderPainter extends CustomPainter {
       ),
     );
 
-    // Simple dashed path implementation
     Path dashPath = Path();
     double dashWidth = 5.0;
     double dashSpace = 5.0;
